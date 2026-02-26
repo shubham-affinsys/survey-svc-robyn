@@ -18,7 +18,7 @@ def test_get_surveys(test_client,test_robyn):
     assert "data" in response.json()
 
 def test_create_survey_success(test_client,test_robyn):
-    test_client =  app.test_client()
+    test_client =  app.test_client()sadasdasd
     data = {
         "name": "Test Survey",
         "title": "Test Title",
