@@ -1,0 +1,1 @@
+{"operation_id": "dib_send_notification_ivr", "description": "send_notification_ivr", "method": ["POST"], "auth_tag": "PUBLIC"}

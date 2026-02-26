@@ -1,0 +1,4 @@
+SUCCESS_BYPASS_DMS_FILE_UPLOAD_API_RESPONSE = {}
+
+SUCCESS_BYPASS_DMS_FILE_UPLOAD_API = {"status": "success",
+                                      "details": SUCCESS_BYPASS_DMS_FILE_UPLOAD_API_RESPONSE}

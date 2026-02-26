@@ -1,0 +1,5 @@
+from .account_opening_success_sms_template import account_opening_success_sms_template
+
+from .account_verification_sms_template import account_verification_sms_template
+
+from .application_rejection_sms_template import account_rejection_sms_template

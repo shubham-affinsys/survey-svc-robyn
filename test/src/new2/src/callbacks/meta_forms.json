@@ -1,0 +1,9 @@
+{
+    "operation_id": "dib_meta_forms",
+    "description": "default description",
+    "method": [
+        "POST",
+        "GET"
+    ],
+    "auth_tag": "PUBLIC"
+}

@@ -1,0 +1,9 @@
+{
+    "operation_id": "trigger_notification_to_user",
+    "description": "default description",
+    "method": [
+        "POST",
+        "GET"
+    ],
+    "auth_tag": "PUBLIC"
+}

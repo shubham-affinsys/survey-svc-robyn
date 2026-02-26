@@ -1,0 +1,1 @@
+{"operation_id": "policydemo_get_policy_data_from_file", "description": "get_policy_data_from_file", "method": ["POST"], "auth_tag": "AUTHENTICATE"}

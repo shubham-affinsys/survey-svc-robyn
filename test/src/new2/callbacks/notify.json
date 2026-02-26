@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_notify", "description": "Notify the user", "method": ["POST", "GET", "PATCH"], "auth_tag": "PUBLIC"}

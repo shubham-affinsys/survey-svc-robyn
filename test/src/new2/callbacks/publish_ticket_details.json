@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_publish_ticket_details", "description": "Create ticket from pubsub of user details and ticket details", "method": ["POST"], "auth_tag": "PUBLIC"}

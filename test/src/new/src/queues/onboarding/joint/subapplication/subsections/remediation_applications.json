@@ -1,0 +1,110 @@
+{
+    "id": "remediation_applications",
+    "name": "REMEDIATION",
+    "page_size": 5,
+    "url_path": "/queues/subapplication/v1/joint_remediation/list-subapplications/",
+    "subapplication_flag": true,
+    "mode": "remediation",
+    "allow_new_application": false,
+    "allow_new_subapplication": false,
+    "allow_product_selection": false,
+    "new_application_button_label": "New Application",
+    "application_title": "Onboarding",
+    "subapplication_title": "Onboarding",
+    "create_application_url_path": "/application/v1/create-application/",
+    "retrieve_application_url": "/subapplication/v1/:subapplication_reference/retrieve-subapplication-by-condition/",
+    "edit_subapplication_url": "/subapplication/v1/:subapplication_reference/edit-subapplication/",
+    "submit_subapplication_url": "/subapplication/v1/:actor/submit-subapplication/",
+    "route_subapplication_url": "/subapplication/v1/route/subapplication/",
+    "fetch_subapplication_process_url": "/misc/v1/get-sub-process-target/",
+    "product_selection_screen_id": "product_selection",
+    "default_screen_id": null,
+    "product_filters_url": "/api/products/filters/",
+    "product_search_url": "/api/products/search/",
+    "default_product_key": null,
+    "target": "remediation",
+    "application_filters": [
+        {
+            "id": "app_ref_filter",
+            "name": "Application Reference",
+            "field_type": "text",
+            "input_type": "text",
+            "options": []
+        }
+    ],
+    "timestamp_filters": [
+        {
+            "id": "last_modified_time_filter",
+            "name": "Last Modified Time",
+            "field_type": "dropdown",
+            "input_type": "dropdown",
+            "options": [
+                {
+                    "label": "Last Week",
+                    "from": "2024-10-14T00:00:00",
+                    "to": "2024-10-22T00:00:00"
+                },
+                {
+                    "label": "Last Month",
+                    "from": "2024-09-01T00:00:00",
+                    "to": "2024-09-30T23:59:59"
+                }
+            ]
+        }
+    ],
+    "summary_table": {
+        "columns": [
+            {
+                "name": "Application Reference",
+                "field": "application_reference",
+                "field_type": "text",
+                "hidden": false
+            },
+            {
+                "name": "Product Name",
+                "field": "product_name",
+                "field_type": "text",
+                "hidden": false
+            },
+            {
+                "name": "Customer Name",
+                "field": "customer_name",
+                "field_type": "text",
+                "hidden": false
+            },
+            {
+                "name": "Customer Type",
+                "field": "customer_type",
+                "field_type": "text",
+                "hidden": false
+            },
+            {
+                "name": "Applicant type",
+                "field": "applicant_type",
+                "field_type": "text",
+                "hidden": false
+            },
+            {
+                "name": "Last Modified",
+                "field": "last_modified",
+                "field_type": "date",
+                "hidden": false
+            },
+            {
+                "name": "Created By",
+                "field": "created_by",
+                "field_type": "text",
+                "hidden": false
+            }
+        ]
+    },
+    "action_list": [
+        {
+            "id": "amend_action_1",
+            "label": "Details",
+            "value": "amend",
+            "fetch_screen": true,
+            "url_path": "/subapplication/v1/fetch-subapplication-screens/"
+        }
+    ]
+}

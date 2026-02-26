@@ -1,0 +1,104 @@
+{
+    "id": "review_applications",
+    "name": "REVIEW APPLICATIONS",
+    "page_size": 10,
+    "url_path": "/queues/application/v1/review/list-applications/",
+    "subapplication_flag": true,
+    "mode": "review",
+    "allow_new_application": true,
+    "new_application_button_label": "New Application",
+    "application_title": "Onboarding",
+    "create_application_url_path": "/application/v1/create-application/",
+    "allow_product_selection": false,
+    "default_product_key": "personal_loan",
+    "product_selection_screen_id": null,
+    "default_screen_id": "review_application",
+    "target": "review",
+    "application_filters": [
+        {
+            "id": "customer_name_filter",
+            "name": "Customer Name",
+            "field_type": "text",
+            "input_type": "text",
+            "placeholder": "Enter customer name"
+        },
+        {
+            "id": "status_filter",
+            "name": "Status",
+            "field_type": "dropdown",
+            "input_type": "dropdown",
+            "options": [
+                {
+                    "label": "Under Review",
+                    "value": "under_review"
+                },
+                {
+                    "label": "Approved",
+                    "value": "approved"
+                }
+            ]
+        }
+    ],
+    "timestamp_filters": [
+        {
+            "id": "review_last_modified_time_filter",
+            "name": "Last Modified Time",
+            "field_type": "dropdown",
+            "input_type": "dropdown",
+            "options": [
+                {
+                    "label": "Last 3 Days",
+                    "from": "2024-10-19T00:00:00",
+                    "to": "2024-10-22T00:00:00"
+                },
+                {
+                    "label": "Last 6 Months",
+                    "from": "2024-04-01T00:00:00",
+                    "to": "2024-09-30T23:59:59"
+                }
+            ]
+        }
+    ],
+    "summary_table": {
+        "columns": [
+            {
+                "name": "Application Reference",
+                "field": "application_reference",
+                "field_type": "text",
+                "hidden": false
+            },
+            {
+                "name": "Customer Name",
+                "field": "customer_name",
+                "field_type": "text",
+                "hidden": false
+            },
+            {
+                "name": "Last Modified",
+                "field": "last_modified",
+                "field_type": "date",
+                "hidden": false
+            },
+            {
+                "name": "Status",
+                "field": "status",
+                "field_type": "text",
+                "hidden": false
+            }
+        ]
+    },
+    "action_list": [
+        {
+            "id": "review_action_1",
+            "label": "Approve Application",
+            "value": "approve",
+            "url_path": "/api/onboarding-applications/approve/"
+        },
+        {
+            "id": "review_action_2",
+            "label": "Reject Application",
+            "value": "reject",
+            "url_path": "/api/onboarding-applications/reject/"
+        }
+    ]
+}

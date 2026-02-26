@@ -1,0 +1,9 @@
+{
+    "operation_id": "dib_dpa_status_affordability",
+    "description": "default description",
+    "method": [
+        "POST",
+        "GET"
+    ],
+    "auth_tag": "PUBLIC"
+}

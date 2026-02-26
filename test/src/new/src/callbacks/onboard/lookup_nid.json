@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_lookup_nid", "description": "Callback for customer Lookup based on NID", "method": ["POST"], "auth_tag": "PUBLIC"}

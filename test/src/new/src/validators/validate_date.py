@@ -1,0 +1,58 @@
+#validator
+from core.utils import validators
+from django.core.exceptions import ValidationError
+# from ..utils.params_config import MAX_RETRIES_LIMIT
+import logging
+import re
+MAX_RETRIES_LIMIT=3
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
+
+DATE_REGEX = r"^(0?[1-9]|[12][0-9]|3[01])-(0?[1-9]|1[0-2])-[0-9]{4}$"
+
+class MobileValidator(validators.BaseValidator):
+  async def __call__(self, *args, **kwargs):
+    # Logging validator start
+    logging.debug("validator triggered...")
+    user_input = self.value
+    logger.debug(f"User input: {user_input}")
+
+    # Get user intent
+    current_intent = self.value
+    logger.debug(f"user intent ================> {current_intent}")
+
+    # Initialize slot variables
+    slot_abort = "no"
+    slot_date = ""
+
+    # Handle User cancel input
+    if current_intent.lower() == "cancel":
+        logger.debug("user cancelled...")
+        # Log Transcation stage
+        self.slots["slot_final_log_to_producer"] = self.log_stage("Final Response","User Aborted","User Cancelled")
+        await self.validation_failure(flow_end_utter = "cancel",flow_end=True)
+        slot_abort = "yes"
+    else:
+        logger.debug(f"if case User input: {user_input}")
+        # Extract user data using regex
+        regex_pattern = DATE_REGEX
+        if re.match(DATE_REGEX, user_input):
+            slot_date = user_input
+            logger.debug(f"slot_date: {slot_date}")
+            slot_abort = "no"
+            logger.debug(f"User input: {user_input}")
+        # No valid data found . procced with retry
+        else:
+            logger.debug(f"else case User input: {user_input}")
+            slot_abort = "yes"
+            slot_date = ""
+            await self.validation_failure(
+                max_retries = MAX_RETRIES_LIMIT,
+                validation_failure_utter = "utter_invalid_date",
+                max_retries_reached_utter = "utter_max_retries",
+            )
+            logging.error("validation faliure")
+        # Store the slot variables
+        logger.debug(f"final User input: {user_input}")
+        self.slots["slot_abort"] = slot_abort
+        self.slots["slot_date"] = slot_date

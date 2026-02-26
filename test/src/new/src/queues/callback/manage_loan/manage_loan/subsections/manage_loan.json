@@ -1,0 +1,174 @@
+{
+  "id": "manage_loan",
+  "name": "Manage Loan",
+  "page_size": 10,
+  "url_path": "/accounting/loans/loan-contract/",
+  "mode": "all",
+  "title": "Loan Servicing",
+  "reference_key": "loan_reference_number",
+  "enable_healthcheck" : false,
+  "show_button": false,
+  "button_label": "Manage Loan",
+  "onclick_button": "load_screen",
+  "onclick_screen_flow": {
+    "process_mode": "add",
+    "process_id": "d3e5b294-4930-430e-ae11-07932c22a3a6",
+    "process_name": "NA",
+    "process_list": [
+      {
+        "id": "NA",
+        "title": "NA",
+        "group": "NA",
+        "disable": false
+      }
+    ],
+    "process_type": "multiple"
+  },
+  "retrieve_url": "/accounting/loans/loan-contract/:loan_reference_number/",
+  "save_url": "/missingURL",
+  "edit_url": "/missingUR",
+  "reject_url": "/missingURL",
+  "submit_url": "/missingURL",
+  "create_url": "/missingURL",
+  "route_url": "/missingURL",
+  "fetch_process_by_id_url": "/callback/generic/fetch-process-by-id/",
+  "fetch_process_by_data_url": "/callback/generic/fetch-process-by-data/",
+  "application_filters": [
+    {
+      "id": "loan_reference_number",
+      "name": "Loan Reference",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "username",
+      "name": "Customer name",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "product_type",
+      "name": "Product Type",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "product",
+      "name": "Product",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "loan_disbursed_amount",
+      "name": "Disbursed Amount",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "mobile_number",
+      "name": "Phone Number",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "loan_sanctioned_amount",
+      "name": "Sanctioned Amount",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "outstanding_balance",
+      "name": "Outstanding Balance",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    }
+  ],
+  "timestamp_filters": [],
+  "summary_table": {
+    "columns": [
+    {
+      "name": "Loan Reference",
+      "field": "loan_reference_number",
+      "field_type": "text",
+      "hidden": false
+    },
+    {
+      "name": "Customer name",
+      "field": "username",
+      "field_type": "text",
+      "hidden": false
+    },
+    {
+      "name": "Product Type",
+      "field": "product_type",
+      "field_type": "text",
+      "hidden": false
+    },
+    {
+      "name": "Product",
+      "field": "product",
+      "field_type": "text",
+      "hidden": false
+    },
+    {
+      "name": "Disbursed Amount",
+      "field": "loan_disbursed_amount",
+      "field_type": "text",
+      "hidden": false
+    },
+    {
+      "name": "Phone Number",
+      "field": "mobile_number",
+      "field_type": "text",
+      "hidden": false
+    },
+    {
+      "name": "Sanctioned Amount",
+      "field": "loan_sanctioned_amount",
+      "field_type": "text",
+      "hidden": false
+    },
+    {
+      "name": "Outstanding Balance",
+      "field": "outstanding_balance",
+      "field_type": "text",
+      "hidden": false
+    }
+    ]
+  },
+  "action_list": [
+    {
+      "id": "view",
+      "label": "View",
+      "value": "view",
+      "fetch_screen": true,
+      "retrieve" : false,
+      "tabs" : true,
+      "url_path": "/callback/generic/fetch-process-by-data/"
+    },
+    {
+      "id": "edit",
+      "label": "Edit",
+      "value": "edit",
+      "retrieve" : false,
+      "tabs" : true,
+      "fetch_screen": true,
+      "url_path": "/callback/generic/fetch-process-by-data/"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "operation_id": "bbmaster_data_parse_risk_scoring",
+  "description": "data_parse_risk_scoring",
+  "method": [
+    "POST"
+  ],
+  "auth_tag": "PUBLIC"
+}

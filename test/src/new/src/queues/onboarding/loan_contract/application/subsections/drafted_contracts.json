@@ -1,0 +1,151 @@
+{
+  "id": "drafted_contracts",
+  "queue_code": "LCDRAFTED",
+  "name": "DRAFTS",
+  "page_size": 10,
+  "url_path": "/queues/subapplication/v1/loan_contract_drafted/list-subapplications/",
+  "subapplication_flag": false,
+  "mode": "draft",
+  "allow_new_application": false,
+  "new_application_button_label": "New Application",
+  "application_title": "Loan Contracts",
+  "create_application_url_path": "/subapplication/v1/create-subapplication/",
+  "retrieve_application_url": "/subapplication/v1/retrieve-subapplication-by-condition/",
+  "edit_application_url" : "/subapplication/v1/:internal_reference/edit-subapplication/",
+  "save_application_url" : "/subapplication/v1/:internal_reference/edit-subapplication/",
+  "submit_application_url" : "/subapplication/v1/:actor/submit-subapplication/",
+  "route_application_url" : "/subapplication/v1/route/subapplication/",
+  "create_subapplication_url_path": "/subapplication/v1/create-subapplication/",
+  "retrieve_subapplication_url": "/subapplication/v1/retrieve-subapplication-by-condition/",
+  "edit_subapplication_url" : "/subapplication/v1/:subapplication_reference/edit-subapplication/",
+  "submit_subapplication_url" : "/subapplication/v1/:actor/submit-subapplication/",
+  "route_subapplication_url" : "/subapplication/v1/route/subapplication/",
+  "fetch_subapplication_process_url": "/misc/v1/get-sub-process-target/",
+  "allow_product_selection": true,
+  "product_selection_screen_id": "product_selection_ntb",
+  "default_screen_id": null,
+  "product_filters_url": "/products/v1/fetch-product-filters/",
+  "product_search_url": "/products/v1/filter-products/",
+  "fetch_process_url": "/misc/v1/get-process-target/",
+  "default_product_key": null,
+  "target": "joint_ntb",
+  "application_filters": [
+    {
+      "id": "internal_reference",
+      "name": "Application Reference",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "application_status",
+      "name": "Application Status",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "product_name",
+      "name": "Product Name",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "customer_name",
+      "name": "Customer Name",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "parent_reference",
+      "name": "Loan Application Reference",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "created_by",
+      "name": "Created By",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    }
+  ],
+  "timestamp_filters": [
+    {
+      "id": "last_modified_time_filter",
+      "name": "Last Modified Time",
+      "field_type": "dropdown",
+      "input_type": "dropdown",
+      "options": [
+        {
+          "label": "Last Week",
+          "from": "2024-10-14T00:00:00",
+          "to": "2024-10-22T00:00:00"
+        },
+        {
+          "label": "Last Month",
+          "from": "2024-09-01T00:00:00",
+          "to": "2024-09-30T23:59:59"
+        }
+      ]
+    }
+  ],
+  "summary_table": {
+    "columns": [
+      {
+        "name": "Application Reference",
+        "field": "application_reference",
+        "field_type": "text",
+        "hidden": false
+      },
+      {
+        "name": "Application Status",
+        "field": "application_status",
+        "field_type": "text",
+        "hidden": false
+      },
+      {
+        "name": "Product Name",
+        "field": "product_name",
+        "field_type": "text",
+        "hidden": false
+      },
+      {
+        "field": "parent_reference",
+        "name": "Loan Application Reference",
+        "field_type": "text",
+        "hidden": false
+      },
+      {
+        "name": "Customer Name",
+        "field": "customer_name",
+        "field_type": "text",
+        "hidden": false
+      },
+      {
+        "name": "Last Modified",
+        "field": "last_modified",
+        "field_type": "date",
+        "hidden": false
+      },
+      {
+        "name": "Created By",
+        "field": "created_by",
+        "field_type": "text",
+        "hidden": false
+      }
+    ]
+  },
+  "action_list": [
+    {
+      "id": "all_action_1",
+      "label": "Details",
+      "value": "all",
+      "fetch_screen": true,
+      "url_path": "/subapplication/v1/fetch-subapplication-screens/"
+    }
+  ]
+}

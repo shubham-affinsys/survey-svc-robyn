@@ -1,0 +1,9 @@
+ {
+  "name": "SECONDARY",
+  "id": "secondary_section",
+   "allowed_subsections": [
+     "amend_applications",
+     "review_applications"
+   ],
+  "sub_sections": []
+ }

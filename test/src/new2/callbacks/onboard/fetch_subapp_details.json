@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_fetch_subapp_details", "description": "Fetches details for subapplications", "method": ["POST"], "auth_tag": "AUTHORIZE"}

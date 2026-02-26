@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_calculate_emi", "description": "calculate emi", "method": ["POST"], "auth_tag": "PUBLIC"}

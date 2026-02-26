@@ -1,0 +1,5 @@
+def run():
+    global slot_txn_log_to_producer
+    global channel_id
+    global slot_callback_to_validate
+    slot_txn_log_to_producer = log_stage("Final Response","User Aborted","User Cancelled - " + slot_callback_to_validate)

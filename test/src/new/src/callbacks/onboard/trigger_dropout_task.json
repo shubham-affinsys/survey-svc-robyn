@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_trigger_dropout_email", "description": "Callback to Trigger Dropout Email", "method": ["GET"], "auth_tag": "PUBLIC"}

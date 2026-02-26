@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_get_loggedin_user_details", "description": "get current user details", "method": ["GET"], "auth_tag": "PUBLIC"}

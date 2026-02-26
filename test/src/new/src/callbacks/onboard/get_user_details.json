@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_get_user_details", "description": "Callback to get user details.", "method": ["GET"], "auth_tag": "AUTHORIZE"}

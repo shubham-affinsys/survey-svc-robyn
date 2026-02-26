@@ -1,0 +1,4 @@
+SUCCESS_BYPASS_APPLY_INSTA_CARD_API_RESPONSE = {}
+
+SUCCESS_BYPASS_APPLY_INSTA_CARD_API = {"status": "success",
+                                       "details": SUCCESS_BYPASS_APPLY_INSTA_CARD_API_RESPONSE}

@@ -1,0 +1,17 @@
+ {
+  "name": "PRIMARY",
+  "id": "primary_section",
+   "allowed_subsections": [
+     "amend_applications",
+     "verify_applications",
+     "all_applications",
+     "exception_applications",
+     "review_applications",
+     "remediation_applications",
+     "rbo_checker_applications",
+     "rbo_reviewer_applications",
+     "governance_applications"
+   ],
+   "allow_subapplication": false,
+  "sub_sections": []
+ }

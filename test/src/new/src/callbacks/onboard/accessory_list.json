@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_accessory_list", "description": "returns union of accessories of the secondary account list", "method": ["POST"], "auth_tag": "AUTHORIZE"}

@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_create_employee_profile", "description": "create_employee_profile", "method": ["POST"], "auth_tag": "PUBLIC"}

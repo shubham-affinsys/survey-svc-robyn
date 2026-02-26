@@ -1,0 +1,1 @@
+{"operation_id": "hfcdev_accessory_check", "description": "returns accessories of the account", "method": ["POST"], "auth_tag": "PUBLIC"}

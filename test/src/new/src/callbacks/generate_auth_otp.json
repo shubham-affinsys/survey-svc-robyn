@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_generate_auth_otp", "description": "Generate auth OTP", "method": ["POST", "GET", "PATCH"], "auth_tag": "PUBLIC"}

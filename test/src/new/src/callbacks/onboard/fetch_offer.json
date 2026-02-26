@@ -1,0 +1,8 @@
+{
+  "operation_id": "bbmaster_fetch_offer",
+  "description": "Fetch Offer",
+  "method": [
+    "POST"
+  ],
+  "auth_tag": "PUBLIC"
+}

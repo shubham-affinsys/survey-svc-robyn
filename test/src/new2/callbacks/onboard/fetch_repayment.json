@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_fetch_repayment", "description": "Generate Amortization Schedule", "method": ["POST"], "auth_tag": "AUTHORIZE"}

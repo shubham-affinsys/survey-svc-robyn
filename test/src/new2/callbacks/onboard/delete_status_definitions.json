@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_delete_status_definitions", "description": "Delete Status Definitions", "method": ["POST"], "auth_tag": "AUTHORIZE"}

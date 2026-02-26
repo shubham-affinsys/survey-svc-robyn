@@ -1,0 +1,8 @@
+{
+  "operation_id": "bbmaster_calculate_retail_risk",
+  "description": "calculate retail risk",
+  "method": [
+    "POST"
+  ],
+  "auth_tag": "PUBLIC"
+}

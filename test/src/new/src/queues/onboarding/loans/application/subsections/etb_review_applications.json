@@ -1,0 +1,125 @@
+{
+  "id": "etb_review_applications",
+  "queue_code": "QBUSINESSHEAD",
+  "name": "BUSINESS HEAD",
+  "page_size": 10,
+  "url_path": "/queues/application/v2/retail/etb_review/list-applications/",
+  "subapplication_flag": false,
+  "mode": "review",
+  "allow_new_application": false,
+  "new_application_button_label": "New Application",
+  "application_title": "Onboarding Applications",
+  "create_application_url_path": "/application/v1/create-application/",
+  "retrieve_application_url": "/application/v1/retrieve-application-by-condition/",
+  "edit_application_url" : "/application/v1/:internal_reference/edit-application/",
+  "submit_application_url" : "/application/v1/:actor/submit-application/",
+  "route_application_url" : "/application/v1/route/application/",
+  "allow_product_selection": false,
+  "product_selection_screen_id": null,
+  "default_screen_id": null,
+  "product_filters_url": "/products/v1/fetch-product-filters/",
+  "product_search_url": "/products/v1/filter-products/",
+  "fetch_process_url": "/misc/v1/get-process-target/",
+  "default_product_key": null,
+  "target": "retail_etb",
+  "application_filters": [
+    {
+      "id": "internal_reference",
+      "name": "Application Reference",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "product_name",
+      "name": "Product Name",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "customer_name",
+      "name": "Customer Name",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "account_number",
+      "name": "Account Number",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    },
+    {
+      "id": "created_by",
+      "name": "Created By",
+      "field_type": "text",
+      "input_type": "text",
+      "options": []
+    }
+  ],
+  "timestamp_filters": [
+    {
+      "id": "review_last_modified_time_filter",
+      "name": "Last Modified Time",
+      "field_type": "dropdown",
+      "input_type": "dropdown",
+      "options": [
+        {
+          "label": "Last 3 Days",
+          "from": "2024-10-19T00:00:00",
+          "to": "2024-10-22T00:00:00"
+        },
+        {
+          "label": "Last 6 Months",
+          "from": "2024-04-01T00:00:00",
+          "to": "2024-09-30T23:59:59"
+        }
+      ]
+    }
+  ],
+  "summary_table": {
+    "columns": [
+      {
+        "name": "Application Reference",
+        "field": "application_reference",
+        "field_type": "text",
+        "hidden": false
+      },
+      {
+        "name": "Product Name",
+        "field": "product_name",
+        "field_type": "text",
+        "hidden": false
+      },
+      {
+        "name": "Customer Name",
+        "field": "customer_name",
+        "field_type": "text",
+        "hidden": false
+      },
+      {
+        "name": "Last Modified",
+        "field": "last_modified",
+        "field_type": "date",
+        "hidden": false
+      },
+      {
+        "name": "Created By",
+        "field": "created_by",
+        "field_type": "text",
+        "hidden": false
+      }
+    ]
+  },
+  "action_list": [
+    {
+      "id": "review_action_1",
+      "label": "Details",
+      "value": "review",
+      "fetch_screen": true,
+      "url_path": "/application/v1/fetch-application-screens/"
+    }
+  ]
+}

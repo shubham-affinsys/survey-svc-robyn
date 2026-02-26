@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_authentication", "description": "Call back after login successfull", "method": ["GET", "POST", "PATCH"], "auth_tag": "PUBLIC"}

@@ -1,0 +1,8 @@
+{
+  "operation_id": "bbmaster_calculate_risk",
+  "description": "calculate risk",
+  "method": [
+    "POST"
+  ],
+  "auth_tag": "PUBLIC"
+}

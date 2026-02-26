@@ -1,0 +1,9 @@
+{
+    "operation_id": "meta_callback_handler",
+    "description": "meta_callback_handler",
+    "method": [
+        "POST",
+        "GET"
+    ],
+    "auth_tag": "PUBLIC"
+}

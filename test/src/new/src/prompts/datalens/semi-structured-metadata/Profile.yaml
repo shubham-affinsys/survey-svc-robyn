@@ -1,0 +1,743 @@
+profile_schema_definition:
+  description: >
+    Metadata schema for corporate customer profiles. 
+    Captures customer identity, corporate details, directors, financials, product holdings, 
+    compliance, transactions, and interaction history. 
+    Useful for querying JSONB profiles in SQL.
+  properties:
+    profile_id:
+      type: string
+      description: Unique identifier for the profile
+    profile_data:
+      type: object
+      description: "Top-level container for all corporate / company-specific information and derived analytics."
+      properties:
+        company:
+          type: object
+          description: "Core legal and registration details for the corporate entity."
+          properties:
+            name:
+              type: string
+              description: "Registered legal name of the company."
+            type:
+              type: string
+              description: "Primary company classification or business type (e.g., 'Manufacturing', 'Services')."
+            contact:
+              type: object
+              description: "Primary public contact point for the company."
+              properties:
+                phone:
+                  type: string
+                  description: "Canonical company contact phone number (string to preserve formatting and country code)."
+                email:
+                  type: string
+                  description: "Primary public contact email address for the company."
+            vat_number:
+              type: string
+              description: "Tax / VAT registration number. Use string because country formats vary and may include letters."
+            mailing_address:
+              type: object
+              description: "Official mailing address used for correspondence."
+              properties:
+                city: { type: string, description: "City name for mailing address." }
+                state: { type: string, description: "State / province for mailing address." }
+                street: { type: string, description: "Street address line for mailing address." }
+                country: { type: string, description: "Country name (prefer ISO country names or codes) for mailing address." }
+                postal_code: { type: string, description: "Postal / ZIP code for mailing address." }
+            trading_address:
+              type: object
+              description: "Operational / trading address (where business is conducted). May differ from registered/ mailing address."
+              properties:
+                city: { type: string, description: "City name for trading address." }
+                state: { type: string, description: "State / province for trading address." }
+                street: { type: string, description: "Street address line for trading address." }
+                country: { type: string, description: "Country name for trading address." }
+                postal_code: { type: string, description: "Postal / ZIP code for trading address." }
+            registered_address:
+              type: object
+              description: "Official registered office address on company registry documents."
+              properties:
+                city: { type: string, description: "City name for registered address." }
+                state: { type: string, description: "State / province for registered address." }
+                street: { type: string, description: "Street address line for registered address." }
+                country: { type: string, description: "Country name for registered address." }
+                postal_code: { type: string, description: "Postal / ZIP code for registered address." }
+            date_of_incorporation:
+              type: date
+              description: "Date the company was legally incorporated / registered (ISO-8601)."
+            country_of_registration:
+              type: string
+              description: "Country where the company is legally registered. Prefer ISO country name or code for consistency."
+            industry_code:
+              type: string
+              description: "Industry classification code (e.g., NAICS, SIC or local industry codes such as '31-33')."
+            ownership_type:
+              type: string
+              description: "High-level ownership structure: e.g., 'Public', 'Private', 'Joint Venture', 'Government-owned'."
+            group_parent:
+              type: string
+              description: "Name of the parent group or holding company if the entity is part of a group structure."
+            commercial_license_number:
+              type: string
+              description: "Regulatory or commercial license identifier issued by the local authority (string to preserve formats)."
+            license_expiry_date:
+              type: date
+              description: "Expiry date of commercial/business license (ISO-8601). Use to trigger renewal/alert logic."
+            segment:
+              type: string
+              description: "Client segmentation label used by the bank (e.g., 'Silver','Gold','Platinum'); used to route services or apply SLAs."
+        directors:
+          type: array
+          description: "Array of key executives / directors with their roles and contact details."
+          items:
+            type: object
+            properties:
+              role:
+                type: string
+                description: "Board / executive role (e.g., 'CEO', 'COO', 'CFO', 'Head of Procurement')."
+              name:
+                type: string
+                description: "Full name of the director or executive."
+              email:
+                type: string
+                description: "Work email address for the director; useful for outreach and identity matching."
+              phone:
+                type: string
+                description: "Contact phone number for the director (string to preserve formatting)."
+        ubo:
+          type: array
+          description: "Ultimate Beneficial Owners (UBOs) recorded for the company; required for ownership transparency / AML."
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                description: "Full name of the UBO / beneficial owner."
+              ownership_percent:
+                type: float
+                description: "Percentage ownership held by the UBO as a numeric percent (0.00 - 100.00)."
+              nationality:
+                type: string
+                description: "Nationality or citizenship of the UBO (country name or ISO code)."
+        rm_details:
+          type: object
+          description: "Assigned Relationship Manager (RM) details for the corporate client inside the bank."
+          properties:
+            name:
+              type: string
+              description: "Full name of the assigned Relationship Manager."
+            email:
+              type: string
+              description: "RM corporate email; used for internal routing and notifications."
+            phone:
+              type: string
+              description: "RM phone number (string)."
+        date_of_onboarding:
+          type: date
+          description: "Date on which the company was onboarded as a bank client (ISO-8601). Useful for lifecycle and tenure calculations."
+        accounts:
+          type: array
+          description: "List of account records (bank accounts) associated with the corporate profile."
+          items:
+            type: object
+            properties:
+              account_id:
+                type: string
+                description: "Stable identifier for the bank account (UUID or bank-assigned ID)."
+              type:
+                type: string
+                description: "Account product type (e.g., 'Current', 'Savings', 'Escrow')."
+              currency:
+                type: string
+                description: "Currency code for the account balances (ISO-4217: 'EUR', 'USD', etc.)."
+              avg_monthly_balance:
+                type: float
+                description: "Average monthly balance for the account in the account currency (numeric)."
+        associated_companies:
+          type: array
+          description: "Companies associated by ownership, JV, or strategic partnership; useful for exposure and group-mapping."
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                description: "Name of the associated company."
+              country:
+                type: string
+                description: "Country of incorporation or main operation for the associated company."
+              association:
+                type: string
+                description: "Nature of association (e.g., 'Subsidiary','Associate','Joint Venture')."
+        product_holdings:
+          type: object
+          description: "Catalog of financial products and services the corporate holds with the bank."
+          properties:
+            deposits:
+              type: array
+              description: "Deposit products (time deposits, CDs, term deposits) held by the company."
+              items:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    description: "Deposit product type (e.g., 'Certificate of Deposit', 'Term Deposit')."
+                  currency:
+                    type: string
+                    description: "Currency code for the deposit (ISO-4217)."
+                  amount:
+                    type: float
+                    description: "Nominal amount of the deposit in the deposit currency (numeric)."
+                  maturity_date:
+                    type: date
+                    description: "Maturity date for the deposit (ISO-8601)."
+            lending:
+              type: array
+              description: "Credit products (loans, overdrafts) extended to the company."
+              items:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    description: "Lending product type (e.g., 'Term Loan', 'Overdraft')."
+                  currency:
+                    type: string
+                    description: "Currency code for the loan amounts."
+                  amount:
+                    type: float
+                    description: "Original principal or sanctioned amount for the lending product."
+                  outstanding_balance:
+                    type: float
+                    description: "Current outstanding principal balance (numeric) in product currency."
+            trade_finance:
+              type: array
+              description: Trade finance facilities availed by the company, typically used to support international trade and provide guarantees to counterparties.
+              items:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    description: The specific type of trade finance instrument (e.g., Bank Guarantee (BG), Letter of Credit (LC), Standby Letter of Credit (SBLC)).
+                  limit:
+                    type: number
+                    description: The maximum sanctioned limit of the facility in currency units, representing the approved cap available for utilization.
+                  utilized:
+                    type: number
+                    description: The actual portion of the sanctioned limit already used by the company, showing current utilization level.
+            treasury_products:
+              type: array
+              description: "Treasury and derivatives products (swaps, forwards, options) held or booked for the client."
+              items:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    description: "Type of treasury instrument (e.g., 'Swap', 'Forward', 'Option')."
+                  currency_pair:
+                    type: string
+                    description: "Currency pair or instrument underlying the product (e.g., 'EUR/USD')."
+                  amount:
+                    type: float
+                    description: "Notional amount for the treasury product (numeric)."
+                  expiry_date:
+                    type: date
+                    description: "Expiry or maturity date for the treasury instrument (ISO-8601)."
+            digital_banking:
+              type: array
+              description: "Digital banking products subscribed by the client (virtual accounts, API Collections, etc.)."
+              items:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    description: "Name/type of the digital banking product (e.g., 'Virtual Accounts', 'API Collections')."
+        financial_information:
+          type: object
+          description: "Key financial metrics and performance indicators used for credit and product decisions."
+          properties:
+            banking_activity:
+              type: array
+              description: "Observed banking activity metrics and ratios computed from transactional data or financial statements."
+              items:
+                type: object
+                properties:
+                  ebitda_margin_percent:
+                    type: float
+                    description: "EBITDA margin expressed as a percentage (0-100). Shows operating profitability relative to revenue."
+                  debt_to_equity_ratio:
+                    type: float
+                    description: "Leverage ratio computed as total debt divided by shareholders' equity; numeric float."
+                  liquidity_ratio:
+                    type: float
+                    description: "Short-term liquidity measure (e.g., current ratio). Institution-specific definition may vary."
+                  recent_payment_delinquency:
+                    type: string
+                    description: "Human-readable indicator of recent payment delinquencies (e.g., 'None','30 DPD','90 DPD')."
+            revenue_and_turnover:
+              type: object
+              description: "Top-level revenue and net worth numbers used for exposure and product sizing."
+              properties:
+                net_worth:
+                  type: float
+                  description: "Company net worth or shareholders' equity reported (numeric, company currency unless noted)."
+                total_revenue:
+                  type: float
+                  description: "Total annual revenue or turnover used for sizing and risk scoring (numeric)."
+        risk_and_compliance:
+          type: object
+          description: "Compliance results, KYC lifecycle status, sanction screening outcomes, and risk flags."
+          properties:
+            kyc_status:
+              type: object
+              description: "KYC lifecycle status and expiry for corporate KYC documents."
+              properties:
+                status:
+                  type: string
+                  description: "KYC lifecycle state (e.g., 'Active','Expired','Pending','Requires Update')."
+                expiry_date:
+                  type: date
+                  description: "Date when current KYC documentation or verification expires (ISO-8601)."
+            sanctions_screening:
+              type: string
+              description: "Result from sanctions screening system (e.g., 'Clear','Watchlist','Match - manual review required')."
+            pep_status:
+              type: boolean
+              description: "Boolean flag: true if one or more identified persons (directors/UBOs) are Politically Exposed Persons (PEPs)."
+            credit_risk_rating:
+              type: integer
+              description: "Internal credit risk rating (integer). Scale is institution-specific — map to local scale when used in thresholds."
+            overdue_amounts:
+              type: string
+              description: "Human-friendly representation of overdue amounts including currency (e.g., 'EUR 0'). For numeric calculations parse to amount + currency."
+            esg_risk:
+              type: string
+              description: "ESG (Environmental, Social, Governance) risk band or label (e.g., 'Low','Medium','High')."
+        transaction_insights:
+          type: object
+          description: "Aggregated transaction-derived insights such as counterparties, trade lanes, averages and patterns."
+          properties:
+            top_counterparties:
+              type: array
+              description: "List of most frequent or highest-value counterparties by name (strings). Useful for concentration analysis."
+              items:
+                type: string
+                description: "Counterparty name as discovered from transactional analysis."
+            avg_monthly_transaction_value:
+              type: float
+              description: "Average monthly transaction value aggregated across relevant transaction types (numeric, reporting currency or USD depending on normalization)."
+            international_trade_activity:
+              type: array
+              description: "Breakdown of cross-border trade volumes by country and annual values."
+              items:
+                type: object
+                properties:
+                  country:
+                    type: string
+                    description: "Country participating in trade activity (destination or origin)."
+                  annual_value:
+                    type: float
+                    description: "Annual value of trade with this country (numeric, reporting currency unless otherwise specified)."
+        interaction_history:
+          type: object
+          description: "Records of meetings, proposals and customer feedback used for engagement and sales workflows."
+          properties:
+            last_meeting_date:
+              type: date
+              description: "Date of the most recent in-person or virtual meeting with client stakeholders (ISO-8601)."
+            last_discussed_products:
+              type: array
+              description: "Products or services discussed in the last meeting(s) — used for follow-ups and penetration metrics."
+              items:
+                type: string
+                description: "Product name discussed during client engagement."
+            open_product_proposals:
+              type: array
+              description: "Proposals or deals currently open / under negotiation for the client."
+              items:
+                type: string
+                description: "Name or identifier of an open product proposal (e.g., 'API Collections', 'H2H Cash Mgmt')."
+            nps_score:
+              type: integer
+              description: "Net Promoter Score reported by the client (typical 0-10 scale). Use for satisfaction and churn risk modelling."
+        transactional_data:
+          type: object
+          description: "Detailed transactional exposures including FX, hedging, exposures, and derived scoring for treasury decisions."
+          properties:
+            total_fx_txns:
+              type: integer
+              description: "Total number of foreign-exchange transactions observed within the reference period."
+            total_hedging_txns:
+              type: integer
+              description: "Total number of hedging transactions (options, swaps, forwards) recorded."
+            base_currency:
+              type: string
+              description: "Base currency used for aggregated calculations (ISO-4217 code)."
+            primary_currency:
+              type: string
+              description: "Primary operational or reporting currency for the client (ISO-4217 code)."
+            top_currencies:
+              type: array
+              description: "Most material currencies by exposure for the client with USD-equivalent exposure and share."
+              items:
+                type: object
+                properties:
+                  currency:
+                    type: string
+                    description: "Currency code (ISO-4217) of the exposure bucket."
+                  exposure_usd:
+                    type: float
+                    description: "Estimated exposure converted to USD (numeric)."
+                  pct:
+                    type: float
+                    description: "Proportion of exposure in this currency as a fraction 0.0-1.0 (sum across top_currencies approximates 1.0)."
+            avg_txn_size_usd:
+              type: float
+              description: "Average transaction size expressed in USD (numeric); useful for product suitability (forwards vs options)."
+            median_txn_size_usd:
+              type: float
+              description: "Median transaction size in USD, robust to outliers (numeric)."
+            max_txn_size_usd:
+              type: float
+              description: "Maximum observed transaction size in USD (numeric)."
+            open_exposure_usd:
+              type: float
+              description: "Current unhedged exposure in USD (numeric) that may require hedging or limit management."
+            hedged_exposure_usd:
+              type: float
+              description: "Current hedged portion of exposure in USD (numeric)."
+            hedge_ratio:
+              type: float
+              description: "Ratio hedged_exposure_usd / open_exposure_usd (0.0-1.0). Indicates degree of hedge coverage."
+            avg_tenor_days:
+              type: integer
+              description: "Average tenor / time-to-settlement in days for the client's transactions (integer days)."
+            dominant_direction:
+              type: string
+              description: "Net flow direction observed in transactions: 'Inflow' / 'Outflow' / 'Mixed'."
+            counterparty_concentration:
+              type: string
+              description: "Concentration band for counterparties (e.g., 'Low','Medium','High') computed from largest counterparty share."
+            seasonality:
+              type: string
+              description: "Dominant seasonal quarter/period for the client's activity (e.g., 'Q1','Q4','Year-Round')."
+            risk_appetite:
+              type: string
+              description: "Label capturing the customer's appetite for risk in treasury operations (e.g., 'Conservative','Moderate','Aggressive')."
+            volatility_index:
+              type: float
+              description: "Empirical volatility metric for the client's transaction flows (numeric). Scale institution-specific."
+            fx_automation_suitability_score:
+              type: integer
+              description: "Composite integer score indicating suitability for FX automation (higher means more suitable)."
+            recommendation_signals:
+              type: object
+              description: "Binary recommendation flags derived from analytics to indicate product suitability."
+              properties:
+                needs_fx_automation:
+                  type: boolean
+                  description: "True if analytics suggest FX automation would reduce manual overhead / improve execution."
+                needs_options:
+                  type: boolean
+                  description: "True if client activity and risk profile make FX options a suitable hedge tool."
+                needs_cross_currency_swap:
+                  type: boolean
+                  description: "True if cross-currency swaps are indicated to manage long-term FX exposure."
+                needs_basic_forwards:
+                  type: boolean
+                  description: "True if basic forward contracts are an appropriate recommendation for short-term FX exposure."
+                needs_advisory_on_coverage:
+                  type: boolean
+                  description: "True if client should be offered advisory services on coverage strategies rather than automated products."
+            hints:
+              type: object
+              description: "Calculation provenance hints used by recommendation engines (stores which values were used in rules)."
+              properties:
+                annual_revenue_used:
+                  type: float
+                  description: "Annual revenue value used by the recommendation logic (numeric)."
+                avg_monthly_txn_value_used:
+                  type: float
+                  description: "Average monthly transaction value used by the model when computing suitability metrics (numeric)."
+                treasury_products_count:
+                  type: integer
+                  description: "Count of treasury products detected for the client used as a signal in heuristics."
+                credit_notch_used:
+                  type: integer
+                  description: "Credit notch or rating bucket used by the recommendation engine; institution-specific integer."
+        loans:
+          type: object
+          description: Loan-related details for the company, including whether it has been pre-approved and the list of pre approved loan products.
+          properties:
+            pre-approved:
+              type: boolean
+              description: Indicates whether the company is pre-approved for loan offerings by the bank (true = pre-approved, false = not pre-approved).
+            products:
+              type: array
+              description: A list of loan products pre approved for the company, each entry specifying the product type and pre approved amount.
+              items:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    description: The specific loan product type (e.g., Credit Guarantee & Co-Lending Programmes, Merchant Lending, POS-Based Lending).
+                  amount:
+                    type: number
+                    description: The pre approved loan amount for the respective loan product, expressed in currency units. 
+  sample_profile: |
+    {
+    "customer_id": "8425c85c-72b4-4798-9b93-201f3247d06f",
+    "mobile_number": 9860594523,
+    "corporate_data": {
+      "company": {
+        "name": "Real Health",
+        "type": "Healthcare",
+        "contact": {
+          "phone": "+44-575-783-9702",
+          "email": "contact@real-health.com"
+        },
+        "vat_number": 85017682,
+        "mailing_address": {
+          "city": "Lake Renee",
+          "state": "Nebraska",
+          "street": "642 Bradley Coves Apt. 785",
+          "country": "United Arab Emirates",
+          "postal_code": "43168"
+        },
+        "trading_address": {
+          "city": "Lake Renee",
+          "state": "Nebraska",
+          "street": "642 Bradley Coves Apt. 785",
+          "country": "United Arab Emirates",
+          "postal_code": "43168"
+        },
+        "registered_address": {
+          "city": "Lake Renee",
+          "state": "Nebraska",
+          "street": "642 Bradley Coves Apt. 785",
+          "country": "United Arab Emirates",
+          "postal_code": "43168"
+        },
+        "date_of_incorporation": "2006-11-26",
+        "country_of_registration": "United Arab Emirates",
+        "industry_code": "62",
+        "ownership_type": "Family-owned",
+        "group_parent": "Ziph Health",
+        "commercial_license_number": "LIC-2006-68008",
+        "license_expiry_date": "2031-11-09",
+        "segment": "Gold"
+      },
+      "directors": [
+        {
+          "role": "Head of Procurement",
+          "name": "Mia Smith",
+          "email": "mia.smith@real-health.com",
+          "phone": "+78-623-2894"
+        },
+        {
+          "role": "CFO",
+          "name": "Aisha Taylor",
+          "email": "aisha.taylor@real-health.com",
+          "phone": "+25-360-1727"
+        },
+        {
+          "role": "Head of Treasury",
+          "name": "Yusuf Sharma",
+          "email": "yusuf.sharma@real-health.com",
+          "phone": "+67-925-9821"
+        },
+        {
+          "role": "CEO",
+          "name": "Liam Hassan",
+          "email": "liam.hassan@real-health.com",
+          "phone": "+56-171-6409"
+        }
+      ],
+      "ubo": [
+        {
+          "name": "Sophia Iyer",
+          "ownership_percent": 100.0,
+          "nationality": "Singaporean"
+        }
+      ],
+      "rm_details": {
+        "name": "Emma Lim",
+        "email": "emma.lim@bankexample.com",
+        "phone": "+44-224-567-3184"
+      },
+      "date_of_onboarding": "2015-11-13",
+      "accounts": [
+        {
+          "account_id": "29d29c30-9ac9-4c1b-b613-c899160db0ae",
+          "type": "Payroll",
+          "currency": "GBP",
+          "avg_monthly_balance": 20772700.78
+        },
+        {
+          "account_id": "4358e059-907d-4326-beb5-8ae5743e1265",
+          "type": "Payroll",
+          "currency": "GBP",
+          "avg_monthly_balance": 22435342.18
+        },
+        {
+          "account_id": "fb3e48d0-6525-4300-9971-03050e3c53fa",
+          "type": "Payroll",
+          "currency": "GBP",
+          "avg_monthly_balance": 11279240.44
+        }
+      ],
+      "associated_companies": [
+        {
+          "name": "Well Hospitality",
+          "country": "United States",
+          "association": "Joint Venture"
+        }
+      ],
+      "product_holdings": {
+        "deposits": [
+          {
+            "type": "Call Deposit",
+            "currency": "GBP",
+            "amount": 20179779.31,
+            "maturity_date": "2026-09-22"
+          },
+          {
+            "type": "Certificate of Deposit",
+            "currency": "GBP",
+            "amount": 6451661.17,
+            "maturity_date": "2027-01-28"
+          },
+          {
+            "type": "Certificate of Deposit",
+            "currency": "GBP",
+            "amount": 47024147.17,
+            "maturity_date": "2027-10-18"
+          }
+        ],
+        "lending": [
+          {
+            "type": "Term Loan",
+            "currency": "GBP",
+            "amount": 61743734.14,
+            "outstanding_balance": 27214162.06
+          }
+        ],
+        "trade_finance": [
+          {
+            "type": "Invoice Financing",
+            "limit": 15058772.13,
+            "utilized": 6473587.69
+          }
+        ],
+        "treasury_products": [
+          {
+            "type": "Option",
+            "currency_pair": "GBP/USD",
+            "amount": 9567269.71,
+            "expiry_date": "2026-04-16"
+          },
+          {
+            "type": "Option",
+            "currency_pair": "EUR/USD",
+            "amount": 10467892.94,
+            "expiry_date": "2025-11-27"
+          }
+        ],
+        "digital_banking": [
+          {
+            "type": "Virtual Accounts"
+          }
+        ]
+      },
+      "financial_information": {
+        "banking_activity": [
+          {
+            "ebitda_margin_percent": 24.36,
+            "debt_to_equity_ratio": 0.62,
+            "liquidity_ratio": 1.77,
+            "recent_payment_delinquency": "None"
+          }
+        ],
+        "revenue_and_turnover": {
+          "net_worth": 43803257.62,
+          "total_revenue": 6099142.45
+        }
+      },
+      "risk_and_compliance": {
+        "kyc_status": {
+          "status": "Active",
+          "expiry_date": "2027-01-09"
+        },
+        "sanctions_screening": "Under Review",
+        "pep_status": false,
+        "credit_risk_rating": 3,
+        "overdue_amounts": "GBP 0",
+        "esg_risk": "Low"
+      },
+      "transaction_insights": {
+        "top_counterparties": [
+          "Beacon Imports",
+          "Harbor Foods",
+          "Global Pharma Supply",
+          "Frontier Metals",
+          "Eastern Textiles"
+        ],
+        "avg_monthly_transaction_value": 24676044.52,
+        "international_trade_activity": []
+      },
+      "interaction_history": {
+        "last_meeting_date": "2025-06-30",
+        "last_discussed_products": [
+          "Term Loan",
+          "API Collections"
+        ],
+        "open_product_proposals": [
+          "Working Capital",
+          "Virtual Accounts"
+        ],
+        "nps_score": 6
+      },
+      "transactional_data": {
+        "total_fx_txns": 7,
+        "total_hedging_txns": 1,
+        "base_currency": "GBP",
+        "primary_currency": "INR",
+        "top_currencies": [
+          {
+            "currency": "INR",
+            "exposure_usd": 37225730.14,
+            "pct": 0.553
+          },
+          {
+            "currency": "GBP",
+            "exposure_usd": 30090237.56,
+            "pct": 0.447
+          }
+        ],
+        "avg_txn_size_usd": 24676044.52,
+        "median_txn_size_usd": 15761618.06,
+        "max_txn_size_usd": 83231983.17,
+        "open_exposure_usd": 67315967.7,
+        "hedged_exposure_usd": 41062740.3,
+        "hedge_ratio": 0.61,
+        "avg_tenor_days": 42,
+        "dominant_direction": "Payable",
+        "counterparty_concentration": "Low",
+        "seasonality": "Q1",
+        "risk_appetite": "Moderate",
+        "volatility_index": 0.00612,
+        "fx_automation_suitability_score": 3,
+        "recommendation_signals": {
+          "needs_fx_automation": false,
+          "needs_options": false,
+          "needs_cross_currency_swap": false,
+          "needs_basic_forwards": true,
+          "needs_advisory_on_coverage": false
+        },
+        "hints": {
+          "annual_revenue_used": 6099142.45,
+          "avg_monthly_txn_value_used": 24676044.52,
+          "treasury_products_count": 2,
+          "credit_notch_used": 3
+          } 
+        }
+      }
+    }    

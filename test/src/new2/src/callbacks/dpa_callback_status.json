@@ -1,0 +1,9 @@
+{
+    "operation_id": "dpa_callback_status",
+    "description": "default description",
+    "method": [
+        "POST",
+        "GET"
+    ],
+    "auth_tag": "PUBLIC"
+}

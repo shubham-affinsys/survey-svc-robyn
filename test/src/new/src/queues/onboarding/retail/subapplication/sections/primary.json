@@ -1,0 +1,9 @@
+ {
+  "name": "PRIMARY",
+  "id": "primary_section",
+   "allowed_subsections": [
+     "subapplications"
+   ],
+   "allow_subapplication": true,
+  "sub_sections": []
+ }

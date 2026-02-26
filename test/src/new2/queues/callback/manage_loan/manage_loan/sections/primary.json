@@ -1,0 +1,9 @@
+ {
+  "name": "Manage Loan",
+  "id": "manage_loan",
+   "allowed_subsections": [
+     "manage_loan"
+   ],
+   "allow_subapplication": false,
+  "sub_sections": []
+ }

@@ -1,0 +1,8 @@
+{
+  "operation_id": "bbmaster_data_parse",
+  "description": "data_parse",
+  "method": [
+    "POST"
+  ],
+  "auth_tag": "PUBLIC"
+}

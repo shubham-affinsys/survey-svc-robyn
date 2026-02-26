@@ -1,0 +1,3 @@
+def run():
+    global slot_abort
+    slot_abort = "no"

@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_discover_task", "description": "Callback to Discover Task", "method": ["GET"], "auth_tag": "PUBLIC"}

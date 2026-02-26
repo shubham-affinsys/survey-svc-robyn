@@ -1,0 +1,1 @@
+{"operation_id": "policydemo_policy_version_list", "description": "policy_version_list", "method": ["GET"], "auth_tag": "AUTHENTICATE"}

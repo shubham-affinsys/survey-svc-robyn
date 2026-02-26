@@ -1,0 +1,14 @@
+ {
+  "name": "PRIMARY",
+  "id": "primary_section",
+   "allowed_subsections": [
+    "drafted_contracts",
+    "approval_contracts",
+    "pending_signature_contracts",
+    "request_disbursal",
+    "disbursal_contracts",
+    "success_contracts",
+    "all_contracts"
+   ],
+  "sub_sections": []
+ }

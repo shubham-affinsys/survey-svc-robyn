@@ -1,0 +1,16 @@
+ {
+  "name": "SECONDARY",
+  "id": "secondary_section",
+   "allowed_subsections": [
+     "etb_amend_applications",
+     "etb_verify_applications",
+     "etb_all_applications",
+     "etb_exception_applications",
+     "etb_review_applications",
+     "etb_remediation_applications",
+     "etb_rbo_checker_applications",
+     "etb_rbo_reviewer_applications",
+     "etb_governance_applications"
+   ],
+  "sub_sections": []
+ }

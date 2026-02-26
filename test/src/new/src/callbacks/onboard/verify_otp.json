@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_verify_otp", "description": "Callback to verify the otp", "method": ["POST"], "auth_tag": "PUBLIC"}

@@ -1,0 +1,8 @@
+{
+  "operation_id": "bbmaster_calculate_financial_risk",
+  "description": "Calculate Financial Risk",
+  "method": [
+    "POST"
+  ],
+  "auth_tag": "PUBLIC"
+}

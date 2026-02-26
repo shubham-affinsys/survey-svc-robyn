@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_validate_status_definitions", "description": "Validate Status Definitions", "method": ["POST"], "auth_tag": "AUTHORIZE"}

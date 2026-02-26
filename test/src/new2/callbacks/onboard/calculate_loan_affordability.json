@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_calculate_loan_affordability", "description": "calculate_loan_affordability", "method": ["POST"], "auth_tag": "PUBLIC"}

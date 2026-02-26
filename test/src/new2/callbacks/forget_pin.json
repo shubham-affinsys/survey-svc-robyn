@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_forget_pin", "description": "Forget PIN", "method": ["POST", "GET", "PATCH"], "auth_tag": "PUBLIC"}

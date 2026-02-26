@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_generate_otp", "description": "Callback to generate OTP", "method": ["POST"], "auth_tag": "PUBLIC"}

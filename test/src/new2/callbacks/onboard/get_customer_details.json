@@ -1,0 +1,1 @@
+{"operation_id": "bbmaster_get_customer_details", "description": "Get customer details to be shown on Final screen of onboarding application.", "method": ["GET"], "auth_tag": "AUTHORIZE"}

@@ -1,0 +1,274 @@
+def run():
+    global slot_abort
+    global slot_acc_list
+    global slot_msg
+    global slot_user_acc_dict
+    global slot_home_finance_accounts
+    global slot_personal_finance_accounts
+    global slot_auto_finance_accounts
+    global slot_loan_details
+    global slot_loan_type_buttons
+    global slot_loan_type
+    global slot_eligible_finances
+    global slot_get_finance_accounts_response
+    global slot_get_finance_accounts_response
+    global slot_loan_details
+    global slot_loan_details
+    global slot_loan_details
+    global slot_msg
+    global slot_loan_details
+    global slot_abort
+    global slot_txn_log_to_producer
+    global slot_abort
+    global slot_abort
+    global slot_txn_log_to_producer
+    global slot_txn_log_to_producer
+    global slot_abort
+    global slot_loan_details
+    global slot_loan_details
+    global slot_user_acc_dict
+    global slot_user_acc_dict
+    global slot_user_acc_dict
+    global slot_msg
+    global slot_eligible_finances
+    from collections import OrderedDict
+    import lxml
+    
+    
+    LOAN_TYPES = ALL_FINANCE_PRODUCT_IDENTIFIER_MAPPING
+    USER_LOAN_TYPES = set()
+    slot_abort = "yes"
+    slot_acc_list=[]
+    slot_msg = ""
+    slot_user_acc_dict = {}
+    slot_home_finance_accounts = []
+    slot_personal_finance_accounts = []
+    slot_auto_finance_accounts = []
+    slot_loan_details ={}
+    slot_loan_type_buttons = []
+    slot_loan_type = ""
+    slot_eligible_finances = []
+    
+    slot_get_finance_accounts_response = """<?xml version="1.0" encoding="UTF-8"?>\n
+    <env:Envelope
+      xmlns:env="http://schemas.xmlsoap.org/soap/envelope/"
+      xmlns:wsa="http://www.w3.org/2005/08/addressing">
+      <env:Header>
+          <wsa:Action>http://xmlns.soa.dib.ae/wsdl/AccountService/GetFinanceAccountList</wsa:Action>
+          <wsa:MessageID>urn:e421de41-2da2-11ed-888f-0021f6efda0a</wsa:MessageID>
+          <wsa:ReplyTo>
+              <wsa:Address>http://www.w3.org/2005/08/addressing/anonymous</wsa:Address>
+              <wsa:ReferenceParameters>
+                  <instra:tracking.ecid
+                      xmlns:instra="http://xmlns.oracle.com/sca/tracking/1.0">005tzh7xKtoDg^T_I9k3yf000jaq0008yQ
+                  </instra:tracking.ecid>
+                  <instra:tracking.FlowEventId
+                      xmlns:instra="http://xmlns.oracle.com/sca/tracking/1.0">329169415
+                  </instra:tracking.FlowEventId>
+                  <instra:tracking.FlowId
+                      xmlns:instra="http://xmlns.oracle.com/sca/tracking/1.0">15751006
+                  </instra:tracking.FlowId>
+                  <instra:tracking.CorrelationFlowId
+                      xmlns:instra="http://xmlns.oracle.com/sca/tracking/1.0">0000OCHELM1Dg^T_I9p2if1Z2U6j0007^c
+                  </instra:tracking.CorrelationFlowId>
+                  <instra:tracking.quiescing.SCAEntityId
+                      xmlns:instra="http://xmlns.oracle.com/sca/tracking/1.0">10005
+                  </instra:tracking.quiescing.SCAEntityId>
+              </wsa:ReferenceParameters>
+          </wsa:ReplyTo>
+          <wsa:FaultTo>
+              <wsa:Address>http://www.w3.org/2005/08/addressing/anonymous</wsa:Address>
+          </wsa:FaultTo>
+      </env:Header>
+      <env:Body>
+          <GetFinanceAccountListResponse
+              xmlns:ns59="http://xmlns.oracle.com/AccountServiceApplication/GetFinanceListServiceComposite/GetFinanceListBpel"
+              xmlns:oracle-xsl-mapper="http://www.oracle.com/xsl/mapper/schemas"
+              xmlns:ns58="http://xmlns.soa.dib.ae/BFS/BusinessObjects/EBM/Bank/Account/V1/GetFinanceAccountList"
+              xmlns="http://xmlns.soa.dib.ae/BFS/BusinessObjects/EBM/Bank/Account/V1/GetFinanceAccountList">
+              <ns61:MessageHeader
+                  xmlns:ns61="http://xmlns.soa.dib.ae/BFS/BusinessObjects/EBM/CommonComponents/V1/MessageHeader/MessageHeader">
+                  <ns61:ServiceId>0311</ns61:ServiceId>
+                  <ns61:ServiceRequestorId>DPA</ns61:ServiceRequestorId>
+                  <ns61:ServiceProviderId>IBM</ns61:ServiceProviderId>
+                  <ns61:RequestID>DPA1662441312394</ns61:RequestID>
+                  <ns61:TimeStamp>20220906</ns61:TimeStamp>
+                  <ns61:RequestLifeCycleStage>RESP</ns61:RequestLifeCycleStage>
+                  <ns61:MessageStatus>Y</ns61:MessageStatus>
+              </ns61:MessageHeader>
+              <ns58:MessageResponseBody>
+                  <ns60:FinanceAccountInformation
+                      xmlns:ns60="http://xmlns.osp.eas.cognizant.com/BFS/BusinessObjects/EBO/Bank/V1/Account/FinanceAccount">
+                      <ns60:LoanDetailsContractSummary>
+                          <ns60:FlexcubeContractRefNo>997HF52212090702</ns60:FlexcubeContractRefNo>
+                          <ns60:ContractStatement>A</ns60:ContractStatement>
+                          <ns60:AuthorisationStatement>A</ns60:AuthorisationStatement>
+                          <ns60:UnitReferenceIdentifier>MF117049</ns60:UnitReferenceIdentifier>
+                          <ns60:BranchIdentifier>997</ns60:BranchIdentifier>
+                          <ns60:ProductIdentifier>HF52</ns60:ProductIdentifier>
+                          <ns60:ServiceTypeCode>IJAR</ns60:ServiceTypeCode>
+                          <ns60:AssetType>PROPT</ns60:AssetType>
+                          <ns60:ProductGroup>RA</ns60:ProductGroup>
+                          <ns60:EventSequenceNo>33</ns60:EventSequenceNo>
+                          <ns60:CPTY>0197989</ns60:CPTY>
+                          <ns60:Amount>644147</ns60:Amount>
+                          <ns60:Currency>AED</ns60:Currency>
+                          <ns60:OriginalStartDate/>
+                          <ns60:TransactionDate>20210728</ns60:TransactionDate>
+                          <ns60:ValidityDate>20210808</ns60:ValidityDate>
+                          <ns60:MaturityType>F</ns60:MaturityType>
+                          <ns60:MaturityDate>20360808</ns60:MaturityDate>
+                          <ns60:PaymentMethod>B</ns60:PaymentMethod>
+                          <ns60:Tenor>5479</ns60:Tenor>
+                          <ns60:DefaultAccountIdentifier>051520019798901</ns60:DefaultAccountIdentifier>
+                          <ns60:DefaultAccountBranchIdentifier>051</ns60:DefaultAccountBranchIdentifier>
+                          <ns60:TransactionDescription/>
+                          <ns60:EventCode>PACR</ns60:EventCode>
+                          <ns60:EventDescription>Principal Accrual</ns60:EventDescription>
+                          <ns60:DefaultCurrency>AED</ns60:DefaultCurrency>
+                          <ns60:SettlementDebitAccountIdentifier>051520019798901</ns60:SettlementDebitAccountIdentifier>
+                          <ns60:DefaultSettlementBranchIdentifier>051</ns60:DefaultSettlementBranchIdentifier>
+                          <ns60:TRKRECALIQ>Y</ns60:TRKRECALIQ>
+                          <ns60:TRKRECMLIQ>Y</ns60:TRKRECMLIQ>
+                          <ns60:DisbursedAmount>322063</ns60:DisbursedAmount>
+                          <ns60:OutstandingBalanceAmount>308503</ns60:OutstandingBalanceAmount>
+                          <ns60:NextPaymentAmount>2197</ns60:NextPaymentAmount>
+                          <ns60:NextPaymentDate>01-JUN-2022</ns60:NextPaymentDate>
+                          <ns60:Prepay>
+                              <ns60:PaymentFlag>Y</ns60:PaymentFlag>
+                          </ns60:Prepay>
+                      </ns60:LoanDetailsContractSummary>
+                      <ns60:LoanDetailsContractSummary>
+                          <ns60:FlexcubeContractRefNo>027MO66212990001</ns60:FlexcubeContractRefNo>
+                          <ns60:ContractStatement>A</ns60:ContractStatement>
+                          <ns60:AuthorisationStatement>A</ns60:AuthorisationStatement>
+                          <ns60:UnitReferenceIdentifier>8012013</ns60:UnitReferenceIdentifier>
+                          <ns60:BranchIdentifier>027</ns60:BranchIdentifier>
+                          <ns60:ProductIdentifier>MO66</ns60:ProductIdentifier>
+                          <ns60:ServiceTypeCode>MURA</ns60:ServiceTypeCode>
+                          <ns60:AssetType>GOODS</ns60:AssetType>
+                          <ns60:ProductGroup>RA</ns60:ProductGroup>
+                          <ns60:EventSequenceNo>15</ns60:EventSequenceNo>
+                          <ns60:CPTY>0197989</ns60:CPTY>
+                          <ns60:Amount>150000</ns60:Amount>
+                          <ns60:Currency>AED</ns60:Currency>
+                          <ns60:OriginalStartDate>20211019</ns60:OriginalStartDate>
+                          <ns60:TransactionDate>20211026</ns60:TransactionDate>
+                          <ns60:ValidityDate>20211019</ns60:ValidityDate>
+                          <ns60:MaturityType>F</ns60:MaturityType>
+                          <ns60:MaturityDate>20261201</ns60:MaturityDate>
+                          <ns60:PaymentMethod>B</ns60:PaymentMethod>
+                          <ns60:Tenor>1869</ns60:Tenor>
+                          <ns60:DefaultAccountIdentifier>051520019798901</ns60:DefaultAccountIdentifier>
+                          <ns60:DefaultAccountBranchIdentifier>051</ns60:DefaultAccountBranchIdentifier>
+                          <ns60:TransactionDescription/>
+                          <ns60:EventCode>LIQD</ns60:EventCode>
+                          <ns60:EventDescription>Liquidation</ns60:EventDescription>
+                          <ns60:DefaultCurrency>AED</ns60:DefaultCurrency>
+                          <ns60:SettlementDebitAccountIdentifier>051520019798901</ns60:SettlementDebitAccountIdentifier>
+                          <ns60:DefaultSettlementBranchIdentifier>051</ns60:DefaultSettlementBranchIdentifier>
+                          <ns60:TRKRECALIQ>Y</ns60:TRKRECALIQ>
+                          <ns60:TRKRECMLIQ>Y</ns60:TRKRECMLIQ>
+                          <ns60:DisbursedAmount>150000</ns60:DisbursedAmount>
+                          <ns60:OutstandingBalanceAmount>162424</ns60:OutstandingBalanceAmount>
+                          <ns60:NextPaymentAmount>2953</ns60:NextPaymentAmount>
+                          <ns60:NextPaymentDate>01-JUN-2022</ns60:NextPaymentDate>
+                          <ns60:Prepay>
+                              <ns60:PaymentFlag>Y</ns60:PaymentFlag>
+                          </ns60:Prepay>
+                      </ns60:LoanDetailsContractSummary>
+                      <ns60:LoanDetailsContractSummary>
+                          <ns60:FlexcubeContractRefNo>027MO66203350101</ns60:FlexcubeContractRefNo>
+                          <ns60:ContractStatement>A</ns60:ContractStatement>
+                          <ns60:AuthorisationStatement>A</ns60:AuthorisationStatement>
+                          <ns60:UnitReferenceIdentifier>7031959</ns60:UnitReferenceIdentifier>
+                          <ns60:BranchIdentifier>027</ns60:BranchIdentifier>
+                          <ns60:ProductIdentifier>MO66</ns60:ProductIdentifier>
+                          <ns60:ServiceTypeCode>MURA</ns60:ServiceTypeCode>
+                          <ns60:AssetType>GOODS</ns60:AssetType>
+                          <ns60:ProductGroup>RA</ns60:ProductGroup>
+                          <ns60:EventSequenceNo>37</ns60:EventSequenceNo>
+                          <ns60:CPTY>0197989</ns60:CPTY>
+                          <ns60:Amount>100000</ns60:Amount>
+                          <ns60:Currency>AED</ns60:Currency>
+                          <ns60:OriginalStartDate>20201130</ns60:OriginalStartDate>
+                          <ns60:TransactionDate>20201130</ns60:TransactionDate>
+                          <ns60:ValidityDate>20201130</ns60:ValidityDate>
+                          <ns60:MaturityType>F</ns60:MaturityType>
+                          <ns60:MaturityDate>20250101</ns60:MaturityDate>
+                          <ns60:PaymentMethod>B</ns60:PaymentMethod>
+                          <ns60:Tenor>1493</ns60:Tenor>
+                          <ns60:DefaultAccountIdentifier>051520019798901</ns60:DefaultAccountIdentifier>
+                          <ns60:DefaultAccountBranchIdentifier>051</ns60:DefaultAccountBranchIdentifier>
+                          <ns60:TransactionDescription/>
+                          <ns60:EventCode>LIQD</ns60:EventCode>
+                          <ns60:EventDescription>Liquidation</ns60:EventDescription>
+                          <ns60:DefaultCurrency>AED</ns60:DefaultCurrency>
+                          <ns60:SettlementDebitAccountIdentifier>051520019798901</ns60:SettlementDebitAccountIdentifier>
+                          <ns60:DefaultSettlementBranchIdentifier>051</ns60:DefaultSettlementBranchIdentifier>
+                          <ns60:TRKRECALIQ>Y</ns60:TRKRECALIQ>
+                          <ns60:TRKRECMLIQ>Y</ns60:TRKRECMLIQ>
+                          <ns60:DisbursedAmount>100000</ns60:DisbursedAmount>
+                          <ns60:OutstandingBalanceAmount>77975</ns60:OutstandingBalanceAmount>
+                          <ns60:NextPaymentAmount>2438</ns60:NextPaymentAmount>
+                          <ns60:NextPaymentDate>01-JUN-2022</ns60:NextPaymentDate>
+                          <ns60:Prepay>
+                              <ns60:PaymentFlag>Y</ns60:PaymentFlag>
+                          </ns60:Prepay>
+                      </ns60:LoanDetailsContractSummary>
+                  </ns60:FinanceAccountInformation>
+                  <ns58:TransactionInformation>
+                      <ns58:TransactionReference>DPA1662441312394</ns58:TransactionReference>
+                      <ns58:TransactionFlag>S</ns58:TransactionFlag>
+                  </ns58:TransactionInformation>
+              </ns58:MessageResponseBody>
+          </GetFinanceAccountListResponse>
+      </env:Body>
+    </env:Envelope>
+    """
+    temp_response_dict_accounts = remove_namespace(slot_get_finance_accounts_response)
+    # print("***********************************************")
+    response_dict_accounts = {}
+    response_dict_accounts = temp_response_dict_accounts["Envelope"]["Body"]["GetFinanceAccountListResponse"]["MessageResponseBody"]
+    # print("checking loans response....")
+    
+    if response_dict_accounts['TransactionInformation']['TransactionFlag'] == "S":
+        slot_loan_details = response_dict_accounts['FinanceAccountInformation']['LoanDetailsContractSummary']
+        slot_loan_details = slot_loan_details if isinstance(slot_loan_details, list) else [slot_loan_details]
+        for account in slot_loan_details:
+            if account["ProductIdentifier"].strip() in LOAN_TYPES:
+                    USER_LOAN_TYPES.add(LOAN_TYPES[account["ProductIdentifier"].strip()])
+                    slot_user_acc_dict[account["FlexcubeContractRefNo"]] = {
+                        "acc_num": account["FlexcubeContractRefNo"],
+                        "product_code": account["ProductIdentifier"].strip(),
+                        "product_type": LOAN_TYPES[account["ProductIdentifier"].strip()],
+                        "date": account["NextPaymentDate"] if account["NextPaymentDate"] else "",
+                        "amount": account["NextPaymentAmount"] if account['NextPaymentAmount'] else "",
+                        "ccy": account["Currency"],
+                        "start_date": account["OriginalStartDate"],
+                        "maturity_date": account["MaturityDate"],
+                        "outstanding_amount": account["OutstandingBalanceAmount"]
+                    }
+            else:
+                pass
+    
+        if len(slot_user_acc_dict) == 0:
+            slot_abort = "no_finances"
+            slot_txn_log_to_producer = log_stage("Final Response","Goal Not Completed","No Eligible Finance Found")
+        else:
+            slot_abort = "no"
+            for k,v in slot_user_acc_dict.items():
+                slot_eligible_finances.append({
+                        "id": k,
+                        "title": v["product_type"],
+                        "description": f"Installment Amount: AED {customize_amount(v['amount'])} , Murabaha No. {k} , Due Date: {datetime.strptime(v['date'], '%d-%b-%Y').strftime('%d/%m/%Y')}",
+                        "image": finances_icons_base64(v["product_type"])
+                    })
+    else:
+        slot_msg = response_dict_accounts['FaultDetails']['ErrorDescription']
+        if "no " in slot_msg.lower():
+            slot_abort = "no_finances"
+            slot_txn_log_to_producer = log_stage("Final Response","Goal Not Completed","No Finance Account Found")
+        else:
+            slot_txn_log_to_producer = log_stage("Final Response","System Aborted", "Finance List API Failed")
+            slot_abort = "yes"

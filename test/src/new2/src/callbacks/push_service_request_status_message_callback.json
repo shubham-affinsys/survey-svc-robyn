@@ -1,0 +1,9 @@
+{
+    "operation_id": "dib_push_service_request_status_message_callback",
+    "description": "default description",
+    "method": [
+        "POST",
+        "GET"
+    ],
+    "auth_tag": "PUBLIC"
+}
