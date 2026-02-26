@@ -134,7 +134,7 @@ class Agent(agent.BaseAgent):
                 serializable.append({"role": "system", "content": m.content})
             elif isinstance(m, HumanMessage):
                 serializable.append({"role": "human", "content": m.content})
-            elif isinstance(m, AIMessage):
+            elif isinstance(m, AIMessage):kjed jewdpiu
                 entry = {"role": "ai", "content": m.content, "additional_kwargs": m.additional_kwargs}
                 if hasattr(m, "tool_calls") and m.tool_calls:
                     entry["additional_kwargs"]["tool_calls"] = m.tool_calls
